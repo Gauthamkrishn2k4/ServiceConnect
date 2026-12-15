@@ -1,0 +1,24 @@
+# Render blueprint for the API. The frontend is deployed on Vercel (see README).
+services:
+  - type: web
+    name: serviceconnect-api
+    runtime: node
+    rootDir: backend
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false # MongoDB Atlas connection string
+      - key: JWT_SECRET
+        generateValue: true
+      - key: CLIENT_ORIGINS
+        sync: false # e.g. https://your-app.vercel.app
+      - key: COOKIE_SAMESITE
+        value: lax
+      - key: TRUST_PROXY
+        value: "1"
+      - key: BUSINESS_TIMEZONE
+        value: Asia/Kolkata
