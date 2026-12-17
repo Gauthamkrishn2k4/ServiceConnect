@@ -321,7 +321,7 @@ export async function getCustomerDashboard(customerId: string) {
 export async function getProviderDashboard(providerId: string) {
   const owner = { providerId: new Types.ObjectId(providerId) };
   const today = toUtcDate(zonedNow(env.BUSINESS_TIMEZONE).dateKey);
-  const todayFilter = { ...owner, status: 'ACCEPTED', requestedDate: today };
+  const todayFilter = { ...owner, status: "ACCEPTED" as const, requestedDate: today };
 
   const [counts, todayCount, pending, todayAppointments, inProgress] = await Promise.all([
     countByStatus(owner),

@@ -43,7 +43,7 @@ export const bookingSchema = z.object({
 export const providerProfileSchema = z.object({
   displayName: z.string().trim().min(2, 'Display name must be at least 2 characters').max(80),
   bio: z.string().trim().max(500, 'Bio must be at most 500 characters'),
-  experienceYears: z.number({ invalid_type_error: 'Enter the years of experience' }).int('Whole years only').min(0).max(60),
+ experienceYears: z.number({ error: 'Enter the years of experience' }).int('Whole years only').min(0).max(60),
   serviceAreas: z.array(z.string().trim().min(2)).min(1, 'Add at least one service area').max(20),
   profileImageUrl: z
     .string()
@@ -58,7 +58,7 @@ export const listingSchema = z
     title: z.string().trim().min(3, 'Title must be at least 3 characters').max(120),
     description: z.string().trim().min(10, 'Description must be at least 10 characters').max(1000),
     rateUnit: z.enum(['FIXED', 'PER_HOUR', 'INSPECTION_REQUIRED']),
-    baseRate: z.number({ invalid_type_error: 'Enter a rate' }).min(0).max(1_000_000),
+    baseRate: z.number({ error: 'Enter a rate' }).min(0).max(1_000_000),
   })
   .superRefine((v, ctx) => {
     if (v.rateUnit !== 'INSPECTION_REQUIRED' && v.baseRate <= 0) {

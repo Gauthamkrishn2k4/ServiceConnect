@@ -1,8 +1,8 @@
-# Render blueprint for the API. The frontend is deployed on Vercel (see README).
 services:
   - type: web
     name: serviceconnect-api
     runtime: node
+    plan: free
     rootDir: backend
     buildCommand: npm ci && npm run build
     startCommand: npm start
